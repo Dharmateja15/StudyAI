@@ -5,7 +5,15 @@ import uuid
 from utils.file_parser import extract_text
 
 UPLOAD_FOLDER = "uploads"
-DATA_FILE = "data/materials.json"
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+DATA_FILE = os.path.join(DATA_DIR, "materials.json")
+
+os.makedirs(DATA_DIR, exist_ok=True)
+
+if not os.path.exists(DATA_FILE):
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump([], f)
 
 
 def save_material(uploaded_file):
