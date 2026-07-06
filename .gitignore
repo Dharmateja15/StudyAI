@@ -1,27 +1,24 @@
-# -----------------------------
 # Python
-# -----------------------------
 backend/venv/
 backend/__pycache__/
-backend/**/*.pyc
-backend/.pytest_cache/
+**/__pycache__/
+*.pyc
 
-# Environment Variables
-.env
+# Environment
 backend/.env
 frontend/.env
 
-# -----------------------------
+# Firebase
+backend/firebase/firebase_credentials.json
+
+# Local storage
+backend/data/materials.json
+
+# Uploaded files
+backend/uploads/
+
 # Node
-# -----------------------------
 frontend/node_modules/
 
-# Logs
-*.log
-
-# VS Code
-.vscode/
-
-# OS Files
-.DS_Store
-Thumbs.db
+# Build
+frontend/dist/
