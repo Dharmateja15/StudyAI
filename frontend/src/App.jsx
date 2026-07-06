@@ -8,6 +8,10 @@ import Flashcards from "./pages/Flashcards";
 import QuizPage from "./pages/QuizPage";
 import Schedule from "./pages/Schedule";
 import Dashboard from "./pages/Dashboard";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   const [activeMaterialId, setActiveMaterialId] = useState("");
@@ -48,80 +52,108 @@ function App() {
   };
 
   return (
-    <HashRouter>
-      <Layout activeFilename={activeFilename}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route 
-            path="/upload" 
-            element={
-              <Upload 
-                activeMaterialId={activeMaterialId}
-                activeFilename={activeFilename}
-                onUploadSuccess={changeActiveMaterial}
-                addToast={addToast}
-              />
-            } 
-          />
-          <Route 
-            path="/summary" 
-            element={
-              <Summary 
-                activeMaterialId={activeMaterialId}
-                activeFilename={activeFilename}
-                onSelectMaterial={changeActiveMaterial}
-                addToast={addToast}
-              />
-            } 
-          />
-          <Route 
-            path="/flashcards" 
-            element={
-              <Flashcards 
-                activeMaterialId={activeMaterialId}
-                activeFilename={activeFilename}
-                onSelectMaterial={changeActiveMaterial}
-                addToast={addToast}
-              />
-            } 
-          />
-          <Route 
-            path="/quiz" 
-            element={
-              <QuizPage 
-                activeMaterialId={activeMaterialId}
-                activeFilename={activeFilename}
-                onSelectMaterial={changeActiveMaterial}
-                addToast={addToast}
-              />
-            } 
-          />
-          <Route 
-            path="/schedule" 
-            element={<Schedule />} 
-          />
-          <Route 
-            path="/dashboard" 
-            element={
-              <Dashboard 
-                onSelectMaterial={changeActiveMaterial}
-                addToast={addToast}
-              />
-            } 
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Layout>
+    <AuthProvider>
+      <HashRouter>
+        <Layout activeFilename={activeFilename}>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/login" element={<Login addToast={addToast} />} />
+            <Route path="/register" element={<Register addToast={addToast} />} />
 
-      {/* Toast Notifications */}
-      <div className="toast-container">
-        {toasts.map((toast) => (
-          <div key={toast.id} className={`toast toast-${toast.type}`}>
-            <span>{toast.message}</span>
-          </div>
-        ))}
-      </div>
-    </HashRouter>
+            {/* Protected Routes */}
+            <Route 
+              path="/" 
+              element={
+                <ProtectedRoute>
+                  <Home />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/upload" 
+              element={
+                <ProtectedRoute>
+                  <Upload 
+                    activeMaterialId={activeMaterialId}
+                    activeFilename={activeFilename}
+                    onUploadSuccess={changeActiveMaterial}
+                    addToast={addToast}
+                  />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/summary" 
+              element={
+                <ProtectedRoute>
+                  <Summary 
+                    activeMaterialId={activeMaterialId}
+                    activeFilename={activeFilename}
+                    onSelectMaterial={changeActiveMaterial}
+                    addToast={addToast}
+                  />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/flashcards" 
+              element={
+                <ProtectedRoute>
+                  <Flashcards 
+                    activeMaterialId={activeMaterialId}
+                    activeFilename={activeFilename}
+                    onSelectMaterial={changeActiveMaterial}
+                    addToast={addToast}
+                  />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/quiz" 
+              element={
+                <ProtectedRoute>
+                  <QuizPage 
+                    activeMaterialId={activeMaterialId}
+                    activeFilename={activeFilename}
+                    onSelectMaterial={changeActiveMaterial}
+                    addToast={addToast}
+                  />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/schedule" 
+              element={
+                <ProtectedRoute>
+                  <Schedule />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/dashboard" 
+              element={
+                <ProtectedRoute>
+                  <Dashboard 
+                    onSelectMaterial={changeActiveMaterial}
+                    addToast={addToast}
+                  />
+                </ProtectedRoute>
+              } 
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Layout>
+
+        {/* Toast Notifications */}
+        <div className="toast-container">
+          {toasts.map((toast) => (
+            <div key={toast.id} className={`toast toast-${toast.type}`}>
+              <span>{toast.message}</span>
+            </div>
+          ))}
+        </div>
+      </HashRouter>
+    </AuthProvider>
   );
 }
 
